@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Lavi ❤️</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  text-align: center;
+  color: white;
+}
+
+/* Section styling */
+.section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  padding: 50px 20px;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 1s ease;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  z-index: 2; /* Above hearts */
+}
+
+.section.active {
+  display: flex;
+  opacity: 1;
+}
+
+/* Text and button styling */
+h1 { font-size: 2.5em; margin-bottom: 20px; }
+p { font-size: 18px; line-height: 1.5em; }
+ul { list-style: none; padding: 0; font-size: 18px; }
+ul li { margin: 15px 0; }
+
+.btn {
+  margin-top: 30px;
+  padding: 12px 25px;
+  background: white;
+  color: #ff4d6d;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  z-index: 3; /* Always on top */
+}
+.btn:hover { background: #ffe6ea; }
+
+/* Floating hearts container */
+.hearts {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* So buttons are clickable */
+  z-index: 1; /* Below text but above gradient */
+}
+
+/* Generate multiple hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 10s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Music -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Hearts container -->
+<div class="hearts" id="hearts"></div>
+
+<!-- Sections -->
+<div id="section1" class="section active">
+  <h1>Hey Lavi ❤️</h1>
+  <p>I made something special for you…</p>
+  <button class="btn" onclick="nextSection()">Begin 💌</button>
+</div>
+
+<div id="section2" class="section">
+  <h1>My Dearest Maanvi 💖</h1>
+  <p>These 3 months with you have been the most beautiful beginning of my life.<br>
+     I love how comfortable you are with me.<br>
+     I love your eyes.<br>
+     I love your cute voice that instantly makes my day better.</p>
+  <button class="btn" onclick="nextSection()">Next ➜</button>
+</div>
+
+<div id="section3" class="section">
+  <h1>Reasons I Love You 💘</h1>
+  <ul>
+    <li>✨ The way you feel safe and comfortable with me</li>
+    <li>✨ Your beautiful eyes</li>
+    <li>✨ Your cute voice</li>
+    <li>✨ The way you make my world brighter</li>
+  </ul>
+  <button class="btn" onclick="nextSection()">One Last Thing ❤️</button>
+</div>
+
+<div id="section4" class="section">
+  <h1>Distance means nothing...</h1>
+  <h2>When someone means everything ❤️</h2>
+  <p>Happy Birthday my Lavi.<br>
+     No matter how many miles are between us, my heart will always choose you.</p>
+  <h3>Forever yours, Lakshya 💌</h3>
+</div>
+
+<script>
+const sections = document.querySelectorAll('.section');
+let current = 0;
+
+function nextSection() {
+  const music = document.getElementById('music');
+  if (music.paused) music.play();
+
+  if(current < sections.length - 1) {
+    sections[current].classList.remove('active');
+    current++;
+    sections[current].classList.add('active');
+  }
+}
+
+// Generate multiple floating hearts
+const heartsContainer = document.getElementById('hearts');
+for(let i=0; i<20; i++){
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = Math.random()*100 + 'vw';
+  heart.style.fontSize = 15 + Math.random()*15 + 'px';
+  heart.style.animationDuration = 8 + Math.random()*5 + 's';
+  heart.style.animationDelay = Math.random()*5 + 's';
+  heart.innerText = '❤️';
+  heartsContainer.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
